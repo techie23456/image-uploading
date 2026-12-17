@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="file" id="picker" accept="image/*">
+<button id="send">Upload</button>
+
+<script>
+  document.querySelector("#send").addEventListener("click", async () => {
+    const file = document.querySelector("#picker").files[0];
+    if (!file) return;
+
+    const form = new FormData();
+    form.append("image", file); // must match upload.single("image")
+
+    const res = await fetch("/upload", { method: "POST", body: form });
+    console.log(await res.json());
+  });
+</script>
+    
+</body>
+</html>
+
